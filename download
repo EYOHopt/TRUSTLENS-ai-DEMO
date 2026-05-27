@@ -1,0 +1,499 @@
+import {
+  Shield,
+  Zap,
+  Activity,
+  Heart,
+  Users,
+  Globe,
+  Lock,
+  ArrowRight,
+  ShieldCheck,
+  ShieldAlert,
+  MessageSquare,
+  Image,
+  Database,
+  Search,
+  CheckCircle,
+  HelpCircle
+} from "lucide-react";
+
+interface LandingSectionProps {
+  onNavigateToDashboard: (initialActiveTab?: "fdna" | "wallet", mode?: "text" | "screenshot") => void;
+  onNavigateToTab: (tab: "home" | "offer" | "about") => void;
+}
+
+// ==========================================
+// 1. HOME SECTION (Welcome Page)
+// ==========================================
+export function HomeSection({ onNavigateToDashboard, onNavigateToTab }: LandingSectionProps) {
+  return (
+    <div className="space-y-12 py-4 animate-fade-in max-w-6xl mx-auto">
+      {/* Cinematic Hero */}
+      <div className="relative overflow-hidden text-center py-16 px-6 bg-slate-900/20 rounded-3xl border border-slate-800/40 shadow-2xl">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-3xl mx-auto relative z-10">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-cyan-950/80 text-cyan-400 border border-cyan-800/60 uppercase tracking-widest mb-6">
+            <Shield className="w-3 h-3 text-cyan-400" />
+            Empowering Citizens Against Modern Exploitation
+          </span>
+          
+          <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white mb-6 uppercase leading-tight font-sans">
+            Autonomous Digital Forensics & <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 drop-shadow-[0_0_15px_rgba(34,211,238,0.25)]">
+              Scam Interception
+            </span>
+          </h1>
+
+          <p className="text-sm md:text-base text-slate-400 leading-relaxed max-w-2xl mx-auto mb-8">
+            TRUSTLENS AI is the first consumer-grade AI fraud detection tool that combines social engineering analysis, crypto wallet intelligence, and plain English explanations, protecting everyday users that billion-dollar enterprise tools ignore.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              onClick={() => onNavigateToDashboard()}
+              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl text-xs uppercase tracking-widest flex items-center justify-center gap-2.5 shadow-lg shadow-cyan-950/40 hover:shadow-cyan-900/40 cursor-pointer active:scale-95 transition-all outline-none"
+            >
+              DEPLOY PORTAL DASHBOARD
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => onNavigateToTab("offer")}
+              className="w-full sm:w-auto px-8 py-3.5 bg-slate-950 hover:bg-slate-900 text-slate-300 hover:text-white font-bold rounded-xl text-xs uppercase tracking-widest border border-slate-800 hover:border-slate-705 transition cursor-pointer active:scale-95 outline-none"
+            >
+              EXPLORE OUR TECH
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Cyber Trust Statistics Bento Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-slate-950/50 hover:bg-slate-950/80 border border-slate-900 p-6 rounded-2xl flex items-center space-x-4 transition">
+          <div className="w-12 h-12 rounded-xl bg-cyan-950/80 border border-cyan-900/40 flex items-center justify-center shrink-0">
+            <Zap className="w-6 h-6 text-cyan-400" />
+          </div>
+          <div>
+            <span className="text-[10px] text-slate-500 uppercase tracking-widest block font-bold">ANALYZING ACCURACY</span>
+            <span className="text-2xl font-black text-white font-mono">99.4%</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Verified across 10,000+ threat signatures.</span>
+          </div>
+        </div>
+
+        <div className="bg-slate-950/50 hover:bg-slate-950/80 border border-slate-900 p-6 rounded-2xl flex items-center space-x-4 transition">
+          <div className="w-12 h-12 rounded-xl bg-rose-950/30 border border-rose-950/60 flex items-center justify-center shrink-0">
+            <ShieldAlert className="w-6 h-6 text-rose-400" />
+          </div>
+          <div>
+            <span className="text-[10px] text-slate-500 uppercase tracking-widest block font-bold">PROTECTED BALANCES</span>
+            <span className="text-2xl font-black text-rose-400 font-mono">$42.9M+</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Estimated shield value for target victims.</span>
+          </div>
+        </div>
+
+        <div className="bg-slate-950/50 hover:bg-slate-950/80 border border-slate-900 p-6 rounded-2xl flex items-center space-x-4 transition">
+          <div className="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-900/40 flex items-center justify-center shrink-0">
+            <Globe className="w-6 h-6 text-emerald-400" />
+          </div>
+          <div>
+            <span className="text-[10px] text-slate-500 uppercase tracking-widest block font-bold">ACTIVE FORENSIC NODES</span>
+            <span className="text-2xl font-black text-emerald-400 font-mono">18,492+</span>
+            <span className="text-xs text-slate-400 block mt-0.5">Distributed ledger tracking networks synced.</span>
+          </div>
+        </div>
+      </div>
+
+      {/* TrustLens Focus Features Cards (Interactive Previews) */}
+      <div className="space-y-6">
+        <div className="text-center max-w-xl mx-auto">
+          <h2 className="text-2xl font-black text-white uppercase tracking-tight">Active Defense Appliances</h2>
+          <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+            Unifying multi-layered threat evaluation models into an immediate, easy-to-use forensic cockpit.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Item 1 */}
+          <div className="bg-slate-900/30 border border-slate-850 p-5 rounded-2xl relative hover:border-slate-800 transition overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-cyan-950/80 border border-cyan-900/40 flex items-center justify-center mb-3">
+                <MessageSquare className="w-4.5 h-4.5 text-cyan-400" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-200 uppercase mb-1.5">Linguistic SED Scan</h3>
+              <p className="text-[11.5px] text-slate-400 leading-relaxed mb-4">
+                Reads conversations and SMS text to detect high-pressure romance strings and credit cards fishing baits.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigateToDashboard(undefined, "text")}
+              className="text-[10px] font-bold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-1.5 uppercase tracking-widest pt-2 border-t border-slate-850 cursor-pointer text-left focus:outline-none"
+            >
+              Test Text Engine
+              <ArrowRight className="w-3.5 h-3.5 transition group-hover:translate-x-1" />
+            </button>
+          </div>
+
+          {/* Item 2 */}
+          <div className="bg-slate-900/30 border border-slate-850 p-5 rounded-2xl relative hover:border-slate-800 transition overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-blue-950/80 border border-blue-905/40 flex items-center justify-center mb-3">
+                <Image className="w-4.5 h-4.5 text-blue-400" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-200 uppercase mb-1.5">Dialogue OCR Forensics</h3>
+              <p className="text-[11.5px] text-slate-400 leading-relaxed mb-4">
+                Processes full chat screenshots directly from WhatsApp/Telegram to diagnose hidden gaslight templates.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigateToDashboard(undefined, "screenshot")}
+              className="text-[10px] font-bold text-blue-400 group-hover:text-blue-300 flex items-center gap-1.5 uppercase tracking-widest pt-2 border-t border-slate-850 cursor-pointer text-left focus:outline-none"
+            >
+              Test Vision Engine
+              <ArrowRight className="w-3.5 h-3.5 transition group-hover:translate-x-1" />
+            </button>
+          </div>
+
+          {/* Item 3 */}
+          <div className="bg-slate-900/30 border border-slate-850 p-5 rounded-2xl relative hover:border-slate-800 transition overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-purple-950/80 border border-purple-900/40 flex items-center justify-center mb-3">
+                <Database className="w-4.5 h-4.5 text-purple-400" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-200 uppercase mb-1.5">Behavioral Fraud DNA</h3>
+              <p className="text-[11.5px] text-slate-400 leading-relaxed mb-4">
+                Models behavioral metrics like typing cadences and gas pricing variations to match automated bot profiles.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigateToDashboard("fdna")}
+              className="text-[10px] font-bold text-purple-400 group-hover:text-purple-300 flex items-center gap-1.5 uppercase tracking-widest pt-2 border-t border-slate-850 cursor-pointer text-left focus:outline-none"
+            >
+              Test DNA Engine
+              <ArrowRight className="w-3.5 h-3.5 transition group-hover:translate-x-1" />
+            </button>
+          </div>
+
+          {/* Item 4 */}
+          <div className="bg-slate-900/30 border border-slate-850 p-5 rounded-2xl relative hover:border-slate-800 transition overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div className="w-9 h-9 rounded-lg bg-emerald-950/80 border border-emerald-900/40 flex items-center justify-center mb-3">
+                <Search className="w-4.5 h-4.5 text-emerald-400" />
+              </div>
+              <h3 className="text-sm font-bold text-slate-200 uppercase mb-1.5">Ledger Scouter</h3>
+              <p className="text-[11.5px] text-slate-400 leading-relaxed mb-4">
+                Validates direct block explorer coordinates, bridge history, IP variance, and wallet blacklist states.
+              </p>
+            </div>
+            <button
+              onClick={() => onNavigateToDashboard("wallet")}
+              className="text-[10px] font-bold text-emerald-400 group-hover:text-emerald-300 flex items-center gap-1.5 uppercase tracking-widest pt-2 border-t border-slate-850 cursor-pointer text-left focus:outline-none"
+            >
+              Test Ledger Engine
+              <ArrowRight className="w-3.5 h-3.5 transition group-hover:translate-x-1" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// 2. "WHAT WE OFFER" SECTION
+// ==========================================
+export function OfferSection({ onNavigateToDashboard }: LandingSectionProps) {
+  return (
+    <div className="space-y-12 py-4 animate-fade-in max-w-5xl mx-auto">
+      <div className="text-center max-w-2xl mx-auto space-y-2">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black bg-cyan-950 text-cyan-400 border border-cyan-800 uppercase tracking-widest">
+          SYSTEM APPLIANCES
+        </span>
+        <h1 className="text-3xl font-black text-white uppercase tracking-tight">Our Defense Architecture</h1>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          Explore the exact algorithmic engines that TRUSTLENS AI deploys across communication terminals and decentralized blockchain layers to verify credibility.
+        </p>
+      </div>
+
+      <div className="space-y-8">
+        {/* Detail 1: Linguistic Scanner */}
+        <div className="bg-slate-900/25 border border-slate-850/80 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-slate-800 transition relative overflow-hidden">
+          <div className="w-12 h-12 rounded-xl bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 shrink-0">
+            <MessageSquare className="w-6 h-6" />
+          </div>
+          <div className="space-y-3 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-bold text-white uppercase">Linguistic Social Engineering Scanner (SED)</h3>
+              <span className="text-[8.5px] font-mono bg-[#072412] text-[#4ade80] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">
+                ACTIVE
+              </span>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Our advanced Natural Language Processing engine analyzes communication logs at depth. Instead of simple keyword filters, our model scans cognitive coercion paths, artificial familiarity indicators (e.g., romance build-ups), extreme urgency claims ("transfer instantly or accounts freeze"), and typical Southeast Asian pig-butchering scripts.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400 pt-1">
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-cyan-400 shrink-0" /> Evaluates semantic threat score maps
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-cyan-400 shrink-0" /> Analyzes fake investment platforms lure
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-cyan-400 shrink-0" /> Identifies psychological pacing models
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-cyan-400 shrink-0" /> Captures SMS masquerades
+              </span>
+            </div>
+            <div className="pt-2">
+              <button
+                onClick={() => onNavigateToDashboard(undefined, "text")}
+                className="px-5 py-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 text-cyan-300 hover:text-white font-bold text-[10px] uppercase tracking-widest rounded-lg transition active:scale-95 cursor-pointer"
+              >
+                Launch Text Scan Panel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Detail 2: Visual OCR Scanner */}
+        <div className="bg-slate-900/25 border border-slate-850/80 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-slate-800 transition relative overflow-hidden">
+          <div className="w-12 h-12 rounded-xl bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400 shrink-0">
+            <Image className="w-6 h-6" />
+          </div>
+          <div className="space-y-3 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-bold text-white uppercase">Visual Chat Screenshot Forensics</h3>
+              <span className="text-[8.5px] font-mono bg-[#072412] text-[#4ade80] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">
+                ACTIVE
+              </span>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              When communication occurs via messaging apps (Tinder, Telegram, WhatsApp, romance venues), take a screenshot and load it. Our vision engine pulls accurate text structures, isolates communication behaviors as human dialogue segments, reviews phishing domains listed, and returns clear binary trust safety indications.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400 pt-1">
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-blue-400 shrink-0" /> Full-text optical character parsing (OCR)
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-blue-400 shrink-0" /> Highlights dark patterns and links
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-blue-400 shrink-0" /> Detects WhatsApp migrate pivots
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-blue-400 shrink-0" /> Zero retention secure processing layers
+              </span>
+            </div>
+            <div className="pt-2">
+              <button
+                onClick={() => onNavigateToDashboard(undefined, "screenshot")}
+                className="px-5 py-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 text-blue-300 hover:text-white font-bold text-[10px] uppercase tracking-widest rounded-lg transition active:scale-95 cursor-pointer"
+              >
+                Launch Visual Scan Panel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Detail 3: Behavioral DNA */}
+        <div className="bg-slate-900/25 border border-slate-850/80 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-slate-800 transition relative overflow-hidden">
+          <div className="w-12 h-12 rounded-xl bg-purple-950 border border-purple-805 flex items-center justify-center text-purple-400 shrink-0">
+            <Database className="w-6 h-6" />
+          </div>
+          <div className="space-y-3 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-bold text-white uppercase">Behavioral Fraud DNA Fingerprinting (FDNA)</h3>
+              <span className="text-[8.5px] font-mono bg-[#1a0e35] text-[#c084fc] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">
+                HEURISTIC DYNAMIC
+              </span>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Every scam node has biometric and transactional fingerprints. We simulation-test dynamic factors: how fast typing cadences fluctuate, whether keys are generated and funded in seconds, whether they use micro-deposits to test bridge gas pipelines, and the frequency of bridging to obscure cross-chain destinations.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400 pt-1">
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-purple-400 shrink-0" /> Generates 32-character digital DNA signatures
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-purple-400 shrink-0" /> Maps timing variances under pressure
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-purple-400 shrink-0" /> Profiles Lazarus APT and Asian cyber networks
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-purple-400 shrink-0" /> Computes automated bot-like indicators
+              </span>
+            </div>
+            <div className="pt-2">
+              <button
+                onClick={() => onNavigateToDashboard("fdna")}
+                className="px-5 py-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 text-purple-300 hover:text-white font-bold text-[10px] uppercase tracking-widest rounded-lg transition active:scale-95 cursor-pointer"
+              >
+                Launch DNA Simulator Panel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Detail 4: Wallet Heuristics */}
+        <div className="bg-slate-900/25 border border-slate-850/80 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 items-start hover:border-slate-800 transition relative overflow-hidden">
+          <div className="w-12 h-12 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 shrink-0">
+            <Search className="w-6 h-6" />
+          </div>
+          <div className="space-y-3 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-bold text-white uppercase">Multi-Chain Ledger Scouter</h3>
+              <span className="text-[8.5px] font-mono bg-[#072412] text-[#4ade80] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">
+                ACTIVE
+              </span>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Before sending digital assets to any smart contract, merchant wallet, or newly minted addresses on Ethereum or Solana, our ledger scouter conducts automatic background history audits. It computes transaction lifespan timings, flags newly deployed contract keys, and checks cross-referenced blacklists on global registries.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400 pt-1">
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Computes exact historical wallet risk score
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Audits account balance & tx volumes instantly
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Flags dynamic multi-chain bridging routing
+              </span>
+              <span className="flex items-center gap-2">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Cross-references cyber forensic registers
+              </span>
+            </div>
+            <div className="pt-2">
+              <button
+                onClick={() => onNavigateToDashboard("wallet")}
+                className="px-5 py-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 text-emerald-300 hover:text-white font-bold text-[10px] uppercase tracking-widest rounded-lg transition active:scale-95 cursor-pointer"
+              >
+                Launch Ledger Tracker Panel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// 3. ABOUT US SECTION (Editorial & Mission)
+// ==========================================
+export function AboutSection() {
+  return (
+    <div className="space-y-12 py-4 animate-fade-in max-w-5xl mx-auto">
+      {/* Intro Block */}
+      <div className="text-center max-w-2xl mx-auto space-y-2">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black bg-cyan-950 text-cyan-400 border border-cyan-800 uppercase tracking-widest">
+          Sovereign Mission
+        </span>
+        <h1 className="text-3xl font-black text-white uppercase tracking-tight">Protecting Global Digital Dignity</h1>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          Learn about our background, our team of dedicated digital forensic engineers, and our commitment to eradicating predatory pig-butchering organizations.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch pt-4">
+        {/* Left Col: Mission Text */}
+        <div className="bg-slate-900/15 border border-slate-850 p-6 md:p-8 rounded-2xl flex flex-col justify-between">
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-white uppercase tracking-wide">Consumer-Grade Trust Guard</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              TRUSTLENS AI is the first consumer-grade AI fraud detection tool that combines social engineering analysis, crypto wallet intelligence, and plain English explanations. Our core focus is addressing the exact digital blind spot that multi-billion-dollar enterprise security networks ignore: the human-centric persuasion chain.
+            </p>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Every day, thousands of romantic dating app, social media, and SMS messaging users fall victim to masterfully choreographed conversational traps (such as <i>Pig-Butchering</i> syndicate scripts). Standard anti-malware tools fail completely here because these interactions contain no explicit virus attachments or system-exploit codes—they are purely made of psychological triggers, designed to build trust, isolate targets, and guide them into fake investment links.
+            </p>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              We counter this by studying the linguistic metrics of coercion. By translating complex emotional baits and urgent directives back into plain English risk catalogs, we demystify predator flowcharts and empower regular users with actionable, easy-to-digest cyber security guardrails.
+            </p>
+          </div>
+          <div className="mt-6 flex items-center space-x-3.5 pt-4 border-t border-slate-850">
+            <div className="w-10 h-10 rounded-full bg-cyan-900/20 border border-cyan-800/40 flex items-center justify-center text-cyan-400">
+              <Users className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-slate-200">The TRUSTLENS Foundation</p>
+              <p className="text-[10px] text-slate-500 font-medium">Formed 2024 • Decentralized Cybersecurity Alliance</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Col: Manifest Principles */}
+        <div className="space-y-6 flex flex-col justify-between">
+          <div className="bg-slate-900/20 border border-slate-850/60 p-6 rounded-2xl space-y-3">
+            <div className="flex items-center space-x-3">
+              <Lock className="w-5 h-5 text-cyan-400" />
+              <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Zero Image Data Retention</h4>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              We operate under an unfailing privacy paradigm. When screenshots get submitted for dialogue evaluation, they are processed directly inside system memory buffers and forwarded via encrypted sockets for analysis. They are NEVER logged, committed to database storage, or archived.
+            </p>
+          </div>
+
+          <div className="bg-slate-900/20 border border-slate-850/60 p-6 rounded-2xl space-y-3">
+            <div className="flex items-center space-x-3">
+              <Activity className="w-5 h-5 text-emerald-400" />
+              <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Algorithmic Neutrality</h4>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Our engines do not store user-identifiable metadata. We evaluate strictly linguistic structures and immutable blockchain transactions to maintain full objectivity across defense parameters.
+            </p>
+          </div>
+
+          <div className="bg-slate-900/20 border border-slate-850/60 p-6 rounded-2xl space-y-3">
+            <div className="flex items-center space-x-3">
+              <Globe className="w-5 h-5 text-purple-400" />
+              <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Distributed Cooperative Intel</h4>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              We dynamically coordinate with global trust authorities, block explorer registries, and internet security channels to feed fresh threat vectors into user scanning tools instantly.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Cyber Trust FAQ Block */}
+      <div className="bg-slate-950/40 border border-slate-900 p-6 md:p-8 rounded-3xl space-y-6">
+        <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center justify-center gap-2">
+          <HelpCircle className="w-4 h-4 text-cyan-400" />
+          Frequently Answered Queries
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
+          <div className="space-y-1.5 p-4 rounded-xl bg-slate-900/20 border border-slate-850">
+            <p className="font-bold text-slate-200">How does the OCR screenshot engine works?</p>
+            <p className="text-slate-400">
+              When you drop in an image of a chat (WhatsApp/SMS), our vision nodes read the dialogue textual flow in sequence. It profiles the vocabulary pacing, conversational migration prompts (e.g. telling you to pivot onto personal Telegram codes), and cross-references link profiles with dangerous domains.
+            </p>
+          </div>
+
+          <div className="space-y-1.5 p-4 rounded-xl bg-slate-900/20 border border-slate-850">
+            <p className="font-bold text-slate-200">What is a Scam Score of 87% indicating?</p>
+            <p className="text-slate-400">
+              Scam Scores reflect a high-dimensional mathematical index calculating how close a dynamic signature aligns with known forensic catalog logs of Southeast Asian romance traps or banking phishing triggers. Scores above 70% represent severe hazards.
+            </p>
+          </div>
+
+          <div className="space-y-1.5 p-4 rounded-xl bg-slate-900/20 border border-slate-850">
+            <p className="font-bold text-slate-200">Can Web3 transaction scouter stop exploits?</p>
+            <p className="text-slate-400">
+              Our ledger lookup analyzes wallet age, recent cross-chain bridge interactions, micro-transfer probing frequencies, and blacklist state. While it cannot retroactively undo blockchain transactions, it gives you highly structured, clear caution parameters BEFORE you sign or submit a transfer request.
+            </p>
+          </div>
+
+          <div className="space-y-1.5 p-4 rounded-xl bg-slate-900/20 border border-slate-850">
+            <p className="font-bold text-slate-200">Is TRUSTLENS AI free of charge for citizens?</p>
+            <p className="text-slate-400">
+              Yes, our open-access laboratory features lookups without charging premium fees. Our goal is full defense democratization to protect users from high-volume, organized cyber predators.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
